@@ -1,0 +1,9 @@
+#!RUNE
+import "app.rune"
+
+@Test/Health
+run:
+    request = { method: "GET", path: "/health" }
+    response = test-request request
+    assert response.status == 200
+    assert response.text == "OK"

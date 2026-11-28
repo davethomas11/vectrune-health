@@ -1,0 +1,6 @@
+#!RUNE
+import "../health.rune"
+
+@App
+name = Health Package Test
+type = REST
