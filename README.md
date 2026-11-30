@@ -1,5 +1,7 @@
 # Vectrune Health
 
+[How to use](https://davethomas11.github.io/vectrune-health/) · [Rune-Web source](docs/usage.rune)
+
 A small Rune package that adds `GET /health` to a REST app. It returns HTTP
 200 with the plain-text body `OK` when the route is reachable. This is a
 **liveness check**, not a readiness check: it does not verify a database or
