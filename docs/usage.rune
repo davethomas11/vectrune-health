@@ -1,0 +1,99 @@
+#!RUNE
+
+@App
+name = Vectrune Health usage guide
+type = REST
+
+@Frontend
+type = rune-web
+path = %ROOT%
+page = usage
+
+@Page/usage
+title = Vectrune Health — How to use
+style = usage
+view:
+    main:
+        h1 "Vectrune Health"
+        p .lead "Add a liveness check to a Rune REST app. GET /health returns HTTP 200 and the plain-text body OK when the route is reachable."
+        nav aria-label="Project links":
+            a href=https://vectrune.com/artifacts/ "Add-on catalog"
+            a href=https://github.com/davethomas11/vectrune-health/tree/v0.1.0 "Health v0.1.0"
+        section:
+            h2 "CLI"
+            p "From your app project, use a Vectrune build with catalog support."
+            pre:
+                code "vectrune deps add health"
+            p "Start the app and query the liveness route."
+            pre:
+                code "vectrune app.rune"
+                code "curl -i http://127.0.0.1:3000/health"
+        section:
+            h2 "Rune import"
+            p "Place the import above your app sections. The package supplies the route when Vectrune loads the file."
+            pre:
+                code "import \"pkg:health/health.rune\""
+                code ""
+                code "@App"
+                code "name = My API"
+                code "type = REST"
+                code "port = 3000"
+        section:
+            h2 "Sections and builtins"
+            dl:
+                dt:
+                    code "@Route/GET/health"
+                dd "Registers GET /health. Use this as a liveness probe for the running REST app."
+                dt "Builtins and package commands"
+                dd "The package uses the core respond builtin. It adds no builtins, custom section types, or CLI subcommands."
+            p "Use a separate readiness endpoint if your checks depend on a database or another service."
+
+@Style/usage
+rules:
+    body:
+        margin = 0
+        background = #f2f7f5
+        color = #18373c
+        font-family = system-ui, sans-serif
+        line-height = 1.6
+    main:
+        max-width = 48rem
+        margin = 0 auto
+        padding = 2.5rem 1rem
+    h1:
+        margin = 0
+        font-size = clamp(2rem, 5vw, 3.25rem)
+        line-height = 1.15
+    h2:
+        margin-top = 0
+        line-height = 1.25
+    .lead:
+        font-size = 1.15rem
+    nav:
+        display = flex
+        flex-wrap = wrap
+        gap = 0.5rem 1.25rem
+        margin-bottom = 1.5rem
+    a:
+        color = #215d62
+    section:
+        padding = clamp(1rem, 3vw, 1.5rem)
+        background = #ffffff
+        border = 1px solid #d5e4df
+        border-radius = 0.8rem
+        margin-bottom = 1rem
+    pre:
+        padding = 0.85rem 1rem
+        background = #18373c
+        color = #ffffff
+        border-radius = 0.5rem
+        overflow-x = auto
+    pre code:
+        display = block
+        min-height = 1.6em
+    dd:
+        margin = 0 0 1rem
+    .notice:
+        padding = 0.65rem 0.85rem
+        background = #edf4eb
+        border-left = 4px solid #3c7664
